@@ -1,0 +1,931 @@
+PROJECT: HyperRoutines – Advanced Android Automation Platform
+
+1. PROJECT OVERVIEW
+
+Build a complete, production-quality native Android application inspired
+by Samsung’s “Modes and Routines” and “Bixby Routines”.
+
+The application must bring Samsung-level automation capabilities to
+Xiaomi, Redmi, and POCO devices running MIUI or HyperOS.
+
+The goal is NOT to create a simple shortcut application.
+
+The goal is to build a powerful, extensible, event-driven Android
+automation engine that allows users to automate almost every aspect of
+their smartphone experience.
+
+The application should support: - Automatic routines based on device
+events. - Custom operating modes and profiles. - Complex conditional
+logic. - Multiple actions per routine. - Manual execution. - Scheduled
+automation. - Location-based automation. - Device-state monitoring. -
+Advanced automation workflows. - Home screen widgets and shortcuts.
+
+Application name: HyperRoutines
+
+Suggested package name: com.hyperroutines.automation
+
+Target platform: Android
+
+Primary devices: Xiaomi, Redmi, POCO
+
+Operating systems: MIUI and HyperOS
+
+Minimum Android version: Android 10, preferably Android 11 or later.
+
+Preferred development language: Kotlin.
+
+Preferred UI framework: Jetpack Compose.
+
+Architecture: MVVM + Clean Architecture.
+
+Database: Room.
+
+Background execution: WorkManager, AlarmManager, BroadcastReceiver and
+appropriate Foreground Services.
+
+The application must be a REAL native Android application, not a WebView
+or a simulated prototype.
+
+------------------------------------------------------------------------
+
+2. MAIN APPLICATION STRUCTURE
+
+Create the following main navigation sections:
+
+1.  Home
+2.  Modes
+3.  Routines
+4.  Discover
+5.  History
+6.  Settings
+
+The interface must be modern, minimal, responsive and visually polished.
+
+Design inspiration: - Samsung One UI - Google Pixel UI - Material Design
+3 - Modern Android system settings
+
+Support: - Light mode - Dark mode - Dynamic color - Persian (RTL) and
+English (LTR) - Localization-ready architecture - Smooth animations -
+Rounded cards - Modern icons - Haptic feedback
+
+------------------------------------------------------------------------
+
+3. MODES SYSTEM
+
+Implement a complete Modes management system.
+
+A Mode is a configurable device profile that can automatically activate
+and deactivate based on user-defined conditions.
+
+3.1 Built-in Modes
+
+Provide these default templates:
+
+-   Sleep Mode
+-   Work Mode
+-   Study Mode
+-   Driving Mode
+-   Exercise Mode
+-   Relax Mode
+-   Gaming Mode
+-   Cinema Mode
+-   Meeting Mode
+-   Reading Mode
+-   Travel Mode
+-   Battery Saving Mode
+-   Custom Mode
+
+3.2 Custom Modes
+
+Users must be able to:
+
+-   Create unlimited custom modes.
+-   Assign a custom name.
+-   Select an icon.
+-   Select a color.
+-   Set activation conditions.
+-   Set deactivation conditions.
+-   Add multiple device actions.
+-   Restrict distracting applications.
+-   Configure Do Not Disturb.
+-   Change sound settings.
+-   Change display settings.
+-   Configure brightness.
+-   Configure wallpaper where supported.
+-   Set mode priority.
+-   Define mode expiration.
+-   Manually activate or deactivate a mode.
+
+3.3 Automatic Mode Activation
+
+Support activation based on:
+
+-   Time of day.
+-   Specific days of the week.
+-   Date and calendar schedules.
+-   Sunrise and sunset.
+-   Geographic location.
+-   Entering a geofence.
+-   Leaving a geofence.
+-   Opening a specific application.
+-   Connecting to a specific Wi-Fi network.
+-   Connecting to a Bluetooth device.
+-   Connecting a charger.
+-   Battery level.
+-   Device charging state.
+-   Headphone connection.
+-   Physical activity.
+-   Driving detection.
+-   User-defined routine events.
+
+3.4 Mode Conflict Management
+
+If multiple modes are active:
+
+-   Support mode priorities.
+-   Define which mode takes precedence.
+-   Prevent conflicting settings.
+-   Support temporary mode suspension.
+-   Restore previous device settings when a mode ends.
+-   Allow users to configure conflict resolution rules.
+
+------------------------------------------------------------------------
+
+4. ROUTINES ENGINE
+
+This is the most important component.
+
+Implement a powerful IF → THEN automation system.
+
+Each routine consists of:
+
+-   One or more triggers.
+-   Logical conditions.
+-   One or more actions.
+-   Optional delays.
+-   Optional execution conditions.
+-   An activation state.
+-   An execution history.
+
+4.1 TRIGGERS (IF)
+
+Organize triggers into the following categories.
+
+A. Time and Date
+
+-   Specific time.
+-   Daily schedule.
+-   Weekly schedule.
+-   Selected weekdays.
+-   Selected dates.
+-   Date range.
+-   Sunrise.
+-   Sunset.
+-   Before a scheduled event.
+-   After a scheduled event.
+-   Time interval.
+-   Repeating interval.
+-   Alarm dismissed, where detectable.
+-   Timer completed.
+
+B. Location
+
+-   Enter a specific location.
+-   Exit a specific location.
+-   Arrive at home.
+-   Leave home.
+-   Arrive at work.
+-   Leave work.
+-   Enter a custom geofence.
+-   Exit a custom geofence.
+
+Allow users to define multiple saved locations and geofence radii.
+
+Use efficient location monitoring to minimize battery consumption.
+
+C. Applications
+
+-   Application opened.
+-   Application closed, where reliably detectable.
+-   Application usage duration reached.
+-   Specific application becomes foreground.
+-   Selected application launches.
+-   User leaves a selected application.
+
+Use UsageStatsManager with the required user-granted access.
+
+D. Connectivity
+
+-   Wi-Fi enabled.
+-   Wi-Fi disabled.
+-   Connected to Wi-Fi.
+-   Disconnected from Wi-Fi.
+-   Connected to a selected Wi-Fi network, when identifiable.
+-   Bluetooth enabled.
+-   Bluetooth disabled.
+-   Connected to a Bluetooth device.
+-   Disconnected from a Bluetooth device.
+-   Mobile network state changes.
+-   Internet connectivity changes.
+-   Airplane mode changes, where detectable.
+
+E. Battery and Power
+
+-   Battery reaches a specific percentage.
+-   Battery drops below a threshold.
+-   Battery rises above a threshold.
+-   Charging starts.
+-   Charging stops.
+-   Fully charged.
+-   Battery saver activated.
+-   Battery temperature threshold, where available.
+-   Battery health information, if exposed by the platform.
+
+F. Device Events
+
+-   Screen turned on.
+-   Screen turned off.
+-   Device unlocked.
+-   Device locked, where detectable.
+-   Device rebooted.
+-   Boot completed.
+-   Charger connected.
+-   Charger disconnected.
+-   USB connected.
+-   USB disconnected.
+-   Headphones connected.
+-   Headphones disconnected.
+-   NFC tag detected.
+-   Device orientation changed, where feasible.
+-   Proximity sensor state changed, where feasible.
+
+G. Sound and Notification Events
+
+-   Incoming notification detected.
+-   Notification received from a selected application.
+-   Notification from a selected contact, when available.
+-   Ringtone state changed.
+-   Audio output device changed.
+-   Do Not Disturb state changed.
+
+Notification access must be explicitly granted by the user.
+
+H. Physical Activity
+
+-   Walking detected.
+-   Running detected.
+-   Cycling detected.
+-   Driving detected.
+-   Stationary state detected.
+-   Physical activity transition.
+
+Use Android Activity Recognition APIs when available.
+
+I. Manual Triggers
+
+-   Start routine manually.
+-   Home screen widget tapped.
+-   Quick Settings tile tapped.
+-   Notification action tapped.
+-   Application shortcut tapped.
+-   NFC tag scanned.
+
+------------------------------------------------------------------------
+
+5. CONDITIONS AND LOGICAL OPERATORS
+
+Implement an advanced condition builder.
+
+Supported operators:
+
+-   AND
+-   OR
+-   NOT
+-   IF
+-   ELSE
+-   ELSE IF
+-   Greater than
+-   Less than
+-   Equal to
+-   Not equal to
+-   Contains
+-   Does not contain
+-   Between
+-   Is active
+-   Is inactive
+
+Example:
+
+IF: - Battery below 20% AND - Device is not charging
+
+THEN: - Enable battery-saving profile. - Reduce screen brightness. - Set
+media volume to 20%. - Display a notification.
+
+Support nested conditions and condition groups.
+
+------------------------------------------------------------------------
+
+6. ACTIONS (THEN)
+
+Implement an extensive action library.
+
+Actions must be grouped by category.
+
+6.1 Connectivity Actions
+
+-   Enable Wi-Fi.
+-   Disable Wi-Fi.
+-   Open Wi-Fi settings.
+-   Open Internet settings.
+-   Enable Bluetooth.
+-   Disable Bluetooth.
+-   Open Bluetooth settings.
+-   Connect to a supported Bluetooth device.
+-   Disconnect from a supported Bluetooth device.
+-   Open mobile network settings.
+-   Open VPN settings.
+-   Enable or disable mobile data only where the Android version, device
+    privileges or an explicitly configured integration allows it.
+-   Open Airplane Mode settings.
+-   Open NFC settings.
+
+IMPORTANT: Do not claim an action succeeded if Android does not permit
+it.
+
+Provide a suitable settings panel, confirmation dialog or optional
+privileged integration when direct control is restricted.
+
+6.2 Sound and Vibration Actions
+
+-   Set ringtone volume.
+-   Set notification volume.
+-   Set media volume.
+-   Set alarm volume.
+-   Set system volume.
+-   Mute device.
+-   Set sound mode to Silent.
+-   Set sound mode to Vibrate.
+-   Set sound mode to Sound.
+-   Enable Do Not Disturb.
+-   Disable Do Not Disturb.
+-   Configure DND exceptions.
+-   Enable vibration while ringing, where supported.
+-   Change notification sound, where supported.
+-   Change ringtone, where supported.
+
+6.3 Display Actions
+
+-   Set screen brightness.
+-   Enable automatic brightness.
+-   Disable automatic brightness.
+-   Set screen timeout.
+-   Enable Dark Mode.
+-   Disable Dark Mode.
+-   Enable Eye Comfort / Night Light where supported.
+-   Set display refresh rate where supported.
+-   Enable or disable Always On Display where supported.
+-   Change screen orientation.
+-   Enable or disable auto-rotate.
+-   Change display color settings where supported.
+-   Change wallpaper where supported.
+-   Open display settings.
+
+6.4 Battery and Power Actions
+
+-   Enable Battery Saver.
+-   Disable Battery Saver.
+-   Enable or disable app-specific battery optimization only with
+    appropriate user authorization.
+-   Display battery information.
+-   Show battery warnings.
+-   Reduce brightness.
+-   Launch battery settings.
+
+6.5 Application Actions
+
+-   Open an application.
+-   Launch a specific application.
+-   Open application settings.
+-   Open a selected URL.
+-   Open a selected application screen through supported intents.
+-   Launch a selected app after a delay.
+-   Open a supported application shortcut.
+-   Start a supported split-screen workflow where the system permits it.
+-   Display a notification.
+
+Do not silently force-stop applications or bypass Android security
+restrictions.
+
+6.6 Notification Actions
+
+-   Show a custom notification.
+-   Show a high-priority notification where permitted.
+-   Display a persistent notification.
+-   Play a notification sound.
+-   Vibrate the device.
+-   Cancel notifications belonging to this application.
+-   Display a custom message.
+-   Create an actionable notification with buttons.
+
+6.7 Device and System Actions
+
+-   Lock screen, only if supported by an authorized device-admin
+    implementation.
+-   Open system settings.
+-   Open selected settings pages.
+-   Take a screenshot through a supported user-authorized mechanism.
+-   Open camera.
+-   Open flashlight controls.
+-   Enable flashlight where permitted.
+-   Disable flashlight where permitted.
+-   Read battery level.
+-   Read charging state.
+-   Read Wi-Fi connection state.
+-   Read Bluetooth state.
+-   Read current date and time.
+-   Read current mode.
+-   Read screen brightness.
+-   Read sound mode.
+
+6.8 Text and Assistant Actions
+
+-   Display custom text.
+-   Copy text to clipboard.
+-   Read text aloud using Android TextToSpeech.
+-   Speak a custom announcement.
+-   Launch Google Assistant.
+-   Open a selected assistant application.
+-   Send a user-approved intent to another application.
+
+6.9 Media Actions
+
+-   Play or pause media using supported media controls.
+-   Open a music application.
+-   Set media volume.
+-   Change audio output where supported.
+-   Play a selected local audio file where permitted.
+
+6.10 Advanced Actions
+
+-   Wait for a specified duration.
+-   Repeat an action.
+-   Repeat a group of actions.
+-   Execute actions sequentially.
+-   Execute independent actions in parallel when safe.
+-   Stop routine.
+-   Stop current execution.
+-   Run another routine.
+-   Activate a mode.
+-   Deactivate a mode.
+-   Save a variable.
+-   Read a variable.
+-   Perform mathematical calculations.
+-   Format date and time.
+-   Generate a random number.
+-   Compare values.
+-   Execute IF/ELSE blocks.
+
+Implement a modular action registry so new actions can be added without
+redesigning the entire engine.
+
+------------------------------------------------------------------------
+
+7. ROUTINE EDITOR
+
+Create a visual routine editor inspired by Samsung’s IF and THEN
+interface.
+
+The editor must support:
+
+-   Adding multiple triggers.
+-   Adding multiple actions.
+-   Reordering actions using drag and drop.
+-   Editing existing actions.
+-   Removing actions.
+-   Adding delays.
+-   Adding condition groups.
+-   Previewing the execution flow.
+-   Naming routines.
+-   Assigning icons.
+-   Assigning colors.
+-   Enabling and disabling routines.
+-   Manually running routines.
+-   Stopping active routines.
+-   Duplicating routines.
+-   Deleting routines.
+-   Importing and exporting routines.
+
+Each action must have its own configuration screen.
+
+Show permission requirements before enabling an action.
+
+------------------------------------------------------------------------
+
+8. DISCOVER AND TEMPLATES
+
+Create a Discover section containing ready-to-use automation templates.
+
+Include at least these examples:
+
+Sleep Automation
+
+At bedtime: - Enable Do Not Disturb. - Set brightness to 10%. - Enable
+Dark Mode. - Set media volume to 0%. - Activate Sleep Mode.
+
+Study Automation
+
+When opening a selected study application: - Enable Do Not Disturb. -
+Set brightness to 65%. - Set media volume to 20%. - Activate Study Mode.
+
+Gaming Automation
+
+When opening a selected game: - Activate Gaming Mode. - Set brightness
+to a selected level. - Set media volume. - Enable Do Not Disturb. - Open
+a selected game utility.
+
+Charging Automation
+
+When charging starts: - Display battery information. - Optionally enable
+battery protection reminders. - Show charging notification.
+
+Battery Saving
+
+When battery drops below 20%: - Activate Battery Saver if permitted. -
+Reduce brightness. - Show notification.
+
+Home Automation
+
+When arriving home: - Connect to the appropriate Wi-Fi through supported
+Android mechanisms. - Adjust sound settings. - Disable work-related DND
+if configured.
+
+Leaving Home
+
+When leaving a saved location: - Display a reminder. - Open a selected
+navigation application. - Adjust sound settings.
+
+Driving Automation
+
+When driving is detected: - Activate Driving Mode. - Enable DND. - Open
+navigation. - Launch a selected music application.
+
+Work Automation
+
+When arriving at work: - Activate Work Mode. - Enable Silent or
+Vibrate. - Enable DND according to configured exceptions.
+
+Meeting Automation
+
+At a scheduled meeting: - Activate Meeting Mode. - Enable DND. - Reduce
+brightness.
+
+Headphone Automation
+
+When headphones connect: - Open a selected music application. - Set
+media volume.
+
+Bluetooth Automation
+
+When connecting to a selected car Bluetooth device: - Activate Driving
+Mode. - Open navigation.
+
+Disconnecting from Bluetooth
+
+When disconnecting from a selected device: - Restore the previous audio
+profile where possible.
+
+Templates must be editable before saving.
+
+------------------------------------------------------------------------
+
+9. WIDGETS AND QUICK SETTINGS
+
+Implement:
+
+-   Individual routine widgets.
+-   Mode activation widgets.
+-   Mode status widget.
+-   Routine execution shortcuts.
+-   Quick Settings tile.
+-   Notification-based quick actions.
+-   App shortcuts.
+
+Users should be able to run important automations without opening the
+application.
+
+------------------------------------------------------------------------
+
+10. HISTORY AND MONITORING
+
+Create a detailed execution history.
+
+Display:
+
+-   Routine name.
+-   Start time.
+-   Completion time.
+-   Trigger source.
+-   Actions executed.
+-   Failed actions.
+-   Permission errors.
+-   Execution duration.
+-   Current status.
+
+Possible statuses:
+
+-   Running
+-   Completed
+-   Failed
+-   Cancelled
+-   Waiting
+-   Skipped
+
+Provide filters by date, routine and execution status.
+
+Add a debugging mode that explains why a routine did or did not execute.
+
+------------------------------------------------------------------------
+
+11. ADVANCED AUTOMATION ENGINE
+
+This section is critical.
+
+Implement a reliable event-driven architecture.
+
+Requirements:
+
+-   Persistent routine storage.
+-   Event-based execution.
+-   Background execution.
+-   Boot recovery.
+-   Schedule recovery after reboot.
+-   Battery-efficient monitoring.
+-   Duplicate event prevention.
+-   Execution locking.
+-   Concurrent routine management.
+-   Routine priorities.
+-   Timeout handling.
+-   Error handling.
+-   Automatic recovery.
+-   Execution cancellation.
+-   Action rollback when appropriate.
+-   State restoration.
+
+Use: - Kotlin Coroutines. - Flow and StateFlow. - Room. - WorkManager. -
+AlarmManager. - BroadcastReceiver. - Foreground Services when
+necessary. - Geofencing APIs. - Activity Recognition APIs. -
+UsageStatsManager. - NotificationListenerService where authorized.
+
+Do not rely entirely on WorkManager for exact-time execution.
+
+Use AlarmManager when exact scheduling is necessary and permitted.
+
+Account for Doze mode, Android background execution restrictions and
+Xiaomi’s aggressive battery management.
+
+------------------------------------------------------------------------
+
+12. XIAOMI AND HYPEROS COMPATIBILITY
+
+This is one of the highest priorities.
+
+The application must be designed specifically for Xiaomi, Redmi and POCO
+phones.
+
+Create a dedicated Compatibility Center.
+
+Detect: - Manufacturer. - Device model. - Android version. - MIUI or
+HyperOS version. - Available system capabilities. - Battery management
+restrictions. - Available permissions.
+
+Create a guided setup wizard.
+
+Guide the user through:
+
+1.  Granting notification access.
+2.  Granting location permissions.
+3.  Granting background location when necessary.
+4.  Granting usage access.
+5.  Granting notification policy access.
+6.  Granting modify system settings permission.
+7.  Enabling accessibility only when required by a specific feature.
+8.  Disabling battery restrictions for reliable background execution.
+9.  Enabling AutoStart where available.
+10. Allowing background activity where available.
+11. Enabling exact alarm access when needed.
+
+IMPORTANT:
+
+Never assume that a permission is granted simply because it appears in
+AndroidManifest.xml.
+
+Check each permission at runtime.
+
+Explain why every special permission is required.
+
+Provide a button to open the relevant system settings page.
+
+Create three capability levels:
+
+LEVEL 1 – Standard Android: Features that work without special
+privileges.
+
+LEVEL 2 – Enhanced Access: Features that require user-granted special
+permissions such as Accessibility, Notification Listener, Usage Access
+or DND access.
+
+LEVEL 3 – Advanced Access: Optional features requiring Shizuku, ADB
+authorization, device-owner privileges or root where technically
+appropriate.
+
+Do not require root for normal operation.
+
+Never advertise restricted actions as fully supported.
+
+For each action show one of these states:
+
+-   Fully Supported
+-   Requires Permission
+-   Requires Shizuku
+-   Requires Root
+-   Not Supported on This Device
+
+If an operation cannot be performed directly, provide the best available
+alternative.
+
+------------------------------------------------------------------------
+
+13. SETTINGS AND PERSONALIZATION
+
+Provide:
+
+-   Theme selection.
+-   Language selection.
+-   Notification preferences.
+-   Default routine behavior.
+-   Background execution settings.
+-   Battery optimization guidance.
+-   Permission dashboard.
+-   Automation engine status.
+-   Export and import settings.
+-   Backup and restore.
+-   Privacy controls.
+-   Data deletion.
+-   About application.
+-   Diagnostic logs.
+
+Store routines locally by default.
+
+Do not upload personal data or location history to external servers.
+
+------------------------------------------------------------------------
+
+14. DATA MODEL
+
+Design a flexible data model.
+
+Routine: - id - name - description - icon - color - enabled - triggers -
+conditionGroups - actions - priority - createdAt - updatedAt -
+lastExecutedAt
+
+Mode: - id - name - icon - color - enabled - activationConditions -
+deactivationConditions - actions - priority - expirationPolicy
+
+Trigger: - id - type - configuration - enabled
+
+Action: - id - type - configuration - order - delay - errorPolicy
+
+ExecutionLog: - id - routineId - startedAt - completedAt - status -
+triggerSource - actionResults - errorDetails
+
+Use JSON-compatible configuration schemas for extensibility.
+
+------------------------------------------------------------------------
+
+15. USER EXPERIENCE
+
+The Home screen should show:
+
+-   Currently active modes.
+-   Running routines.
+-   Recently executed routines.
+-   Quick actions.
+-   Battery and device status.
+-   Automation engine status.
+-   Permission warnings.
+
+Use clear visual indicators.
+
+The routine editor should be easy enough for beginners but powerful
+enough for advanced users.
+
+Avoid overwhelming the user with technical settings.
+
+Use progressive disclosure: show basic settings first and advanced
+options when requested.
+
+------------------------------------------------------------------------
+
+16. SECURITY AND PRIVACY
+
+Security is mandatory.
+
+-   Never collect data without user consent.
+-   Never upload location data by default.
+-   Never silently enable accessibility services.
+-   Never bypass Android security mechanisms.
+-   Never execute dangerous shell commands.
+-   Validate all routine configurations.
+-   Prevent infinite automation loops.
+-   Prevent excessive battery usage.
+-   Secure local configuration storage.
+-   Provide an option to disable all automations immediately.
+
+------------------------------------------------------------------------
+
+17. TESTING REQUIREMENTS
+
+Test the following scenarios:
+
+1.  Routine activation at a specified time.
+2.  Routine activation on selected weekdays.
+3.  Routine activation when opening an application.
+4.  Routine activation when connecting to Bluetooth.
+5.  Routine activation when charging starts.
+6.  Battery threshold automation.
+7.  Location entry and exit.
+8.  Multiple triggers with AND logic.
+9.  Multiple triggers with OR logic.
+10. IF/ELSE execution.
+11. Multiple sequential actions.
+12. Delayed actions.
+13. Manual routine execution.
+14. Mode activation and deactivation.
+15. Reboot recovery.
+16. Background execution.
+17. Permission revocation.
+18. Xiaomi battery optimization restrictions.
+19. Conflicting modes.
+20. Failed action recovery.
+
+------------------------------------------------------------------------
+
+18. DEVELOPMENT AND DELIVERY INSTRUCTIONS
+
+Do not create a static UI prototype.
+
+Do not create buttons that do nothing.
+
+Do not simulate successful system operations.
+
+Build the real Android application.
+
+Start by creating the project architecture and a working minimum
+implementation of the automation engine.
+
+Then implement the application in clearly separated modules:
+
+1.  Core architecture.
+2.  Database and models.
+3.  Trigger registry.
+4.  Action registry.
+5.  Routine execution engine.
+6.  Modes engine.
+7.  Background services.
+8.  Permission management.
+9.  Xiaomi compatibility layer.
+10. User interface.
+11. Widgets and Quick Settings.
+12. Testing.
+
+Provide:
+
+-   Complete Android Studio project.
+-   Kotlin source code.
+-   AndroidManifest.xml.
+-   Gradle configuration.
+-   Room database implementation.
+-   All required services and receivers.
+-   Runtime permission handling.
+-   UI components.
+-   Build instructions.
+-   Debugging instructions.
+-   APK generation instructions.
+
+For every system action, document whether it is directly supported,
+requires special permission, requires privileged access, or is
+impossible for a normal third-party application.
+
+Prioritize reliability and real functionality over visual appearance.
+
+If a requested feature is restricted by Android, explain the limitation
+and implement the closest legitimate alternative.
+
+Do not stop after generating the home screen.
+
+The final deliverable must be a functional, installable Android
+application.
+
+Begin by presenting the architecture, module structure, technical
+limitations and implementation plan. Then proceed with actual
+implementation.

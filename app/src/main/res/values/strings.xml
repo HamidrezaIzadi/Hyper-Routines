@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">HyperRoutines</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_modes">Modes</string>
+    <string name="nav_routines">Routines</string>
+    <string name="nav_discover">Discover</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+
+    <string name="tile_label">HyperRoutines</string>
+    <string name="tile_subtitle_active">Engine Active</string>
+    <string name="tile_subtitle_paused">Engine Paused</string>
+
+    <string name="widget_routine_desc">Execute routines &amp; modes directly from your home screen</string>
+    <string name="notification_channel_engine_name">Automation Engine Status</string>
+    <string name="notification_channel_engine_desc">Monitors triggers and executes HyperRoutines workflows</string>
+    <string name="notification_channel_action_name">Routine Notifications</string>
+    <string name="notification_channel_action_desc">Custom notifications triggered by your automation routines</string>
+
+    <string name="shortcut_create_routine_short">New Routine</string>
+    <string name="shortcut_create_routine_long">Create IF-THEN Routine</string>
+    <string name="shortcut_sleep_mode_short">Sleep Mode</string>
+    <string name="shortcut_sleep_mode_long">Toggle Sleep Mode</string>
+    <string name="shortcut_pause_all_short">Pause All</string>
+    <string name="shortcut_pause_all_long">Emergency Pause All Automations</string>
+</resources>

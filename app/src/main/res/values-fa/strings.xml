@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">هایپر روتین</string>
+    <string name="nav_home">خانه</string>
+    <string name="nav_modes">حالت‌ها</string>
+    <string name="nav_routines">روتین‌ها</string>
+    <string name="nav_discover">کاوش</string>
+    <string name="nav_history">تاریخچه</string>
+    <string name="nav_settings">تنظیمات</string>
+
+    <string name="tile_label">هایپر روتین</string>
+    <string name="tile_subtitle_active">موتور فعال</string>
+    <string name="tile_subtitle_paused">موتور متوقف</string>
+
+    <string name="widget_routine_desc">اجرای مستقیم روتین‌ها و حالت‌ها از صفحه اصلی</string>
+    <string name="notification_channel_engine_name">وضعیت موتور خودکارسازی</string>
+    <string name="notification_channel_engine_desc">پایش رویدادها و اجرای روتین‌ها</string>
+    <string name="notification_channel_action_name">اعلان‌های روتین</string>
+    <string name="notification_channel_action_desc">اعلان‌های سفارشی ایجاد شده توسط روتین‌ها</string>
+
+    <string name="shortcut_create_routine_short">روتین جدید</string>
+    <string name="shortcut_create_routine_long">ایجاد روتین شرطی جدید</string>
+    <string name="shortcut_sleep_mode_short">حالت خواب</string>
+    <string name="shortcut_sleep_mode_long">تغییر وضعیت حالت خواب</string>
+    <string name="shortcut_pause_all_short">توقف همه</string>
+    <string name="shortcut_pause_all_long">توقف اضطراری تمام خودکارسازی‌ها</string>
+</resources>

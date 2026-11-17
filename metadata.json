@@ -1,0 +1,6 @@
+{
+  "name": "HyperRoutines",
+  "description": "Advanced Android IF-THEN automation engine, operating modes, and HyperOS/MIUI compatibility platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

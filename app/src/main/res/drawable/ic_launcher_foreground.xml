@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer Automation Circuit Ring -->
+    <path
+        android:fillColor="#3338BDF8"
+        android:pathData="M54,24A30,30 0 1,1 24,54A30,30 0 0,1 54,24ZM54,30A24,24 0 1,0 78,54A24,24 0 0,0 54,30Z" />
+    <!-- Central Lightning / Flow Node -->
+    <path
+        android:fillColor="#FF38BDF8"
+        android:pathData="M58,28L36,56H52L48,80L72,50H56L58,28Z" />
+    <!-- Node Accents -->
+    <path
+        android:fillColor="#FFF59E0B"
+        android:pathData="M30,34A4,4 0 1,1 26,38A4,4 0 0,1 30,34ZM78,70A4,4 0 1,1 74,74A4,4 0 0,1 78,70Z" />
+</vector>

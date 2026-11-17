@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher_round"
+        android:shortcutDisabledMessage="@string/shortcut_create_routine_short"
+        android:shortcutId="create_routine"
+        android:shortcutLongLabel="@string/shortcut_create_routine_long"
+        android:shortcutShortLabel="@string/shortcut_create_routine_short">
+        <intent
+            android:action="com.example.ACTION_SHORTCUT_CREATE_ROUTINE"
+            android:targetClass="com.example.MainActivity"
+            android:targetPackage="com.aistudio.hyperroutines.xmvkpq" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher_round"
+        android:shortcutDisabledMessage="@string/shortcut_sleep_mode_short"
+        android:shortcutId="toggle_sleep_mode"
+        android:shortcutLongLabel="@string/shortcut_sleep_mode_long"
+        android:shortcutShortLabel="@string/shortcut_sleep_mode_short">
+        <intent
+            android:action="com.example.ACTION_SHORTCUT_SLEEP_MODE"
+            android:targetClass="com.example.MainActivity"
+            android:targetPackage="com.aistudio.hyperroutines.xmvkpq" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher_round"
+        android:shortcutDisabledMessage="@string/shortcut_pause_all_short"
+        android:shortcutId="emergency_pause"
+        android:shortcutLongLabel="@string/shortcut_pause_all_long"
+        android:shortcutShortLabel="@string/shortcut_pause_all_short">
+        <intent
+            android:action="com.example.ACTION_SHORTCUT_PAUSE_ALL"
+            android:targetClass="com.example.MainActivity"
+            android:targetPackage="com.aistudio.hyperroutines.xmvkpq" />
+    </shortcut>
+</shortcuts>
